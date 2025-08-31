@@ -18,6 +18,18 @@ body {
     background: var(--bg);
     font-family: "Montserrat", sans-serif;
 
+    @media (max-width: 800px) {
+        font-size: 14px;
+    }
+
+}
+
+.hidden {
+    display: none;
+}
+
+.visible {
+    display: block;
 }
 
 .section-title {
@@ -37,10 +49,18 @@ body {
     .limit-wrapper {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 1em;
         color: #fff;
         padding: 1.3em 1em;
         gap: 2em;
+
+        @media (max-width: 400px) {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            gap: .5em;
+        }
 
         img {
             width: 10em;
@@ -48,16 +68,21 @@ body {
             object-fit: cover;
             border-radius: 100%;
             border: .4em solid #fff;
+
+            @media (max-width: 400px) {
+                width: 8em;
+                height: 8em;
+            }
         }
 
         div {
             h1 {
                 font-family: "Josefin Sans", sans-serif;
-                font-size: 4.5em;
+                font-size: 4em;
             }
 
             h2 {
-                font-size: 1.8em;
+                font-size: 1.6em;
                 font-weight: 300;
             }
         }
@@ -98,6 +123,8 @@ body {
                 justify-content: space-around;
                 text-align: center;
                 font-size: .9em;
+                flex-wrap: wrap;
+                gap: 1.5em;
 
                 div:first-child {
                     font-weight: 600;
@@ -183,22 +210,27 @@ body {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1em;
+            gap: .7em;
+
+            @media screen and (max-width: 600px) {
+                gap: 1em;
+            }
         }
 
         img,
         .video {
-            border-radius: 2em;
-            height: 30em;
+            width: 100%;
+            border-radius: 1.5em;
+            height: 50svh;
+            max-height: 90svh;
             object-fit: cover;
-            margin-bottom: 1em;
-            width: 21em;
-            min-height: 30em;
+            width: 19em;
             position: relative;
 
             @media screen and (max-width: 600px) {
                 width: 100%;
-
+                height: auto;
+                object-fit: contain;
             }
         }
 
@@ -216,6 +248,7 @@ body {
             opacity: 0.8;
             z-index: 500;
             font-size: 6em;
+            cursor: pointer;
         }
     }
 }
